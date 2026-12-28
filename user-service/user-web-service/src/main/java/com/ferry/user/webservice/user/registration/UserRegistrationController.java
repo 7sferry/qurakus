@@ -57,6 +57,9 @@ public class UserRegistrationController{
 					examples = @ExampleObject(name = "budi",
 							value = "{\"username\":\"budi_santoso\",\"birthDate\":\"1997-05-09\"}")))
 			UserRegistrationRequest request){
+		if(request == null){
+			throw new BadRequestException("Request body is required");
+		}
 		WebUserRegistrationPresenter presenter = new WebUserRegistrationPresenter();
 		userRegistrationUseCase.execute(request, presenter);
 		return presenter.getRestResponse();

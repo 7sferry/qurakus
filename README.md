@@ -25,7 +25,7 @@ A user service built with Clean Architecture on Quarkus and Hibernate ORM with P
 user-service/
 ├── user-domain/        com.ferry.user.domain       value objects (Username, BirthDate), User, exceptions. No framework.
 ├── user-core/          com.ferry.user.core         use cases + Gateway/Presenter interfaces (ports). No Quarkus, no JPA.
-├── user-gateway/       com.ferry.user.gateway      Panache entity, repository and Jpa*Gateway adapters.
+├── user-gateway/       com.ferry.user.gateway      Panache entity, repository and Panache*Gateway adapters.
 └── user-web-service/   com.ferry.user.webservice   Quarkus app: controllers, Web*Presenter, exception mapping, CDI wiring.
 utils/
 └── identity-generator/ com.ferry.utils.generator   IdGenerator / UlidGenerator
@@ -169,7 +169,7 @@ The rules are the ones used in `qlaundry`, adapted from Spring Boot to Quarkus.
 Every feature (e.g. `user/registration`) has the same files across the layers:
 
 - `core`: `XxxUseCase` (interface, `void execute(XxxRequest request, XxxPresenter presenter)`), `DefaultXxxUseCase` (plain POJO), `XxxRequest` / `XxxResponse` (records), `XxxGateway` (persistence port), `XxxPresenter` (output port)
-- `gateway`: `JpaXxxGateway` implements `XxxGateway`
+- `gateway`: `<Implementation>XxxGateway` implements `XxxGateway`, prefixed with the technology it is built on, e.g. `PanacheXxxGateway`
 - `web-service`: `XxxController`, `WebXxxPresenter` (builds the `RestResponse`), `XxxRestResponse` (the JSON body)
 
 Controllers are thin: build a `WebXxxPresenter`, call `useCase.execute(request, presenter)`, return `presenter.getRestResponse()`.
